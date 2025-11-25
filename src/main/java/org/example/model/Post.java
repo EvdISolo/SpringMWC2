@@ -1,23 +1,35 @@
 package org.example.model;
 
 public class Post {
-    private long id;
+    private Long id;
+    private String title;
     private String content;
 
+    // Конструкторы
     public Post() {
     }
 
-    public Post(long id, String content) {
+    public Post(Long id, String title, String content) {
         this.id = id;
+        this.title = title;
         this.content = content;
     }
 
-    public long getId() {
+    // Геттеры и сеттеры
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getContent() {

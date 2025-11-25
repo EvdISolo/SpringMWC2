@@ -1,16 +1,17 @@
 package org.example.service;
 
-
-
 import org.example.exception.NotFoundException;
 import org.example.model.Post;
 import org.example.repository.PostRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class PostService {
     private final PostRepository repository;
 
+    // Конструктор (Spring автоматически передаст репозиторий)
     public PostService(PostRepository repository) {
         this.repository = repository;
     }
@@ -20,7 +21,9 @@ public class PostService {
     }
 
     public Post getById(long id) {
-        return repository.getById(id).orElseThrow(NotFoundException::new);
+        // Если пост не найден - бросаем исключение
+        return repository.getById(id)
+                .orElseThrow(() -> new NotFoundException("Post not found with id: " + id));
     }
 
     public Post save(Post post) {
@@ -31,4 +34,3 @@ public class PostService {
         repository.removeById(id);
     }
 }
-
